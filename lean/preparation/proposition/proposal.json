@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$ 0 < 1 < 2 $",
+      "id": "order",
+      "lean_fragment": "List.replicate (x.count 0) 0 ++ List.replicate (x.count 1) 1 ++ List.replicate (x.count 2) 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$ O(n) $-size circuits",
+      "id": "bound",
+      "lean_fragment": "gs.length ≤ c * n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Dutch National Flag Problem",
+      "id": "flag",
+      "lean_fragment": "small474 (fun _ => True) flag474",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
+  "reading": {
+    "en": {
+      "contribution": "This gives a precise linear bound for the total order used as the comparison case in the source.",
+      "credit": "Kenneth W. Regan describes the counting construction in his essay and cites it on Open Problem Garden.",
+      "motivation": "Three symbol counts determine the entire sorted word. How can a circuit expand those counts efficiently?",
+      "statement": "There is a constant $c$ such that for every $n\\ge 0$ one circuit of at most $cn$ gates sorts every length $n$ word over $0<1<2$. If the counts are $a,b,d$, the output is $0^a1^b2^d$.",
+      "title": "Linear size circuits for the Dutch national flag problem"
+    },
+    "zh": {
+      "contribution": "该结论给出原文用作比较的全序排序的线性规模界。",
+      "credit": "Kenneth W. Regan 在文章里介绍了计数构造，又在 Open Problem Garden 上引用了这个结果。",
+      "motivation": "三个计数就能确定排好序的串。电路如何高效地把计数展开成整个串？",
+      "statement": "存在常数 $c$，使任意 $n\\ge 0$ 都有一个至多含 $cn$ 个门的电路，能对所有长为 $n$ 的三元串按 $0<1<2$ 排序。若三种符号分别有 $a,b,d$ 个，输出为 $0^a1^b2^d$。",
+      "title": "荷兰国旗问题的线性规模电路"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-200132-4B9D-LinearSizeCircuitsForTheDutchNationalFlagProblem",
+  "review_scope": {
+    "boundary_cases": "Counts of zero and empty outputs are permitted.",
+    "correspondence": {
+      "conclusion": "A single constant bounds the number of gates per input symbol.",
+      "correspondence": "A finite list of binary trit tables with wire numbers is an acyclic circuit in topological order. Every missing reference can be replaced by the same constant zero. This is equivalent for linear size to a complete bounded fan-in Boolean basis. Encode a trit by two bits and implement each fixed table by a constant number of gates. Conversely use trit gates on the Boolean subalphabet with constant cost per symbol for encoding and decoding. Inputs and outputs cost at most linear overhead. At zero length use empty lists.",
+      "definitions": "List replication gives each contiguous block its exact input multiplicity.",
+      "hypotheses": "Each circuit handles all words at its length.",
+      "reviewer": "site-review-zLJ0zu5WNlN5OIhZKwlwThvVjwuPmXcpxo6Wt4_m6lk",
+      "scope": "This is the comparison result about the total order only.",
+      "source_statement": "There is a constant $c$ such that for every $n\\ge 0$ one circuit of at most $cn$ gates sorts every length $n$ word over $0<1<2$. If the counts are $a,b,d$, the output is $0^a1^b2^d$."
+    },
+    "dependencies": "Natural numbers, lists over the three symbols, and evaluation of a finite sequence of gates.",
+    "domains": "All lengths, with arbitrary multiplicities of all three symbols.",
+    "nonvacuity": "The word 120 is sorted to 012.",
+    "preparer": "site-publication-3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
+    "reviewer": "site-review-zLJ0zu5WNlN5OIhZKwlwThvVjwuPmXcpxo6Wt4_m6lk",
+    "source_sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d",
+    "target_digest": "509439b0f724481ee0ffaf2c7c5ccbd27af77d3b999978ead2eecf9a01fe3c97"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kenneth W. Regan"
+    ],
+    "locator": "Open Problem Garden, node 474, Discussion, Dutch National Flag Problem",
+    "path": "README.md",
+    "prior_credit": "Kenneth W. Regan describes the counting construction in his essay and cites it on Open Problem Garden.",
+    "revision": "3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
+    "sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d"
+  },
+  "source_digest": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d",
+  "sources": {
+    "README.md": {
+      "sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.List.Basic\n\ndef run474 (gs : List ((Fin 3 → Fin 3 → Fin 3) × ℕ × ℕ)) (out : List ℕ)\n    (x : List (Fin 3)) : List (Fin 3) :=\n  let v := gs.foldl (fun w g =>\n    w ++ [g.1 (w.getD g.2.1 0) (w.getD g.2.2 0)]) x\n  out.map (fun j => v.getD j 0)\n\ndef small474 (P : List (Fin 3) → Prop) (f : List (Fin 3) → List (Fin 3)) : Prop :=\n  ∃ c : ℕ, ∀ n : ℕ, ∃ (gs : List ((Fin 3 → Fin 3 → Fin 3) × ℕ × ℕ)) (out : List ℕ),\n    gs.length ≤ c * n ∧ out.length = n ∧\n    ∀ x : List (Fin 3), x.length = n → P x → run474 gs out x = f x\n\ndef flag474 (x : List (Fin 3)) : List (Fin 3) :=\n  List.replicate (x.count 0) 0 ++ List.replicate (x.count 1) 1 ++ List.replicate (x.count 2) 2\n\ndef wishpool_target_prop : Prop :=\n  small474 (fun _ => True) flag474\n",
+    "state": "preparing",
+    "target_digest": "509439b0f724481ee0ffaf2c7c5ccbd27af77d3b999978ead2eecf9a01fe3c97"
+  },
+  "target_id": "proposition"
+}
