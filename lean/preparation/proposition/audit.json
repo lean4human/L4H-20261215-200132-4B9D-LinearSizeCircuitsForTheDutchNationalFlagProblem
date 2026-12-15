@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "若没有一则中段为空，前后两段仍按全序排列。",
+      "clause": "order",
+      "conclusion": "既保留原多重集又非降排列，两个要求同时达到。",
+      "definitions": "三个重复列表按零、一、二的顺序拼接成输出。",
+      "dependencies": "有限型的三个取值互斥且穷尽，故重数之和等于长度。",
+      "hypotheses": "三种重数由原词唯一确定，无需每种都出现。",
+      "nonvacuity": "输入一零二的全序结果是零一二，区别于稳定保留。",
+      "quantifiers": "对每个三元词逐个计算三个符号在该词中的出现次数。",
+      "scope_and_credit": "讨论特意取线性全序，与主问题的偏序有区别。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "长度零强迫零门零输出，正长度能吸收固定开销。",
+      "clause": "bound",
+      "conclusion": "乘以长度的常数界不随同长输入的符号排列而变。",
+      "definitions": "折叠门表逐个追加三元值，规模等于追加的门数。",
+      "dependencies": "固定三元真值表用有限布尔门实现，反向两位编码亦为常数倍。",
+      "hypotheses": "电路可复用旧线，每个门至多读取两个已有值。",
+      "nonvacuity": "每个正长度都有常值输入和混合可能，空电路也可接线。",
+      "quantifiers": "一个自然数常数同时约束全部长度，每个长度各选一个电路。",
+      "scope_and_credit": "原文给全序排序的线性构造，计数树按层合并可得这一规模。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空串无输出，单字串的全序仍是字母自身。",
+      "clause": "flag",
+      "conclusion": "精确得到全部输出位，单独计算三个计数仍不够。",
+      "definitions": "对恒真谓词应用小电路定义，目标函数由三段重复指定。",
+      "dependencies": "树状加法求两道分界，再用共享前缀解码逐位选值。",
+      "hypotheses": "不固定三种计数，电路本身须能处理所有计数组合。",
+      "nonvacuity": "二一零输入要求翻转成零一二，不能用直通线路。",
+      "quantifiers": "统一常数后按长度选择一个通用于全部该长度输入的门表。",
+      "scope_and_credit": "讨论中的计数主张独立于比较器限制和稳定任务。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f48430f8b5e32b74a2be5cd0d988b60504a121bab340bed9ae0e8976c2fb7d49",
+  "repository": "lean4human/L4H-20261215-200132-4B9D-LinearSizeCircuitsForTheDutchNationalFlagProblem",
+  "reviewer_operation": "site-review-zLJ0zu5WNlN5OIhZKwlwThvVjwuPmXcpxo6Wt4_m6lk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "原文按三个符号的出现次数构造全序结果。逐段重复零、一、二，三段总长恰为输入长度。所有同长输入共用一个电路，全部长度共用一个常数，正是一般电路的线性规模存在断言。",
+  "source_digest": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d",
+  "target_id": "proposition"
+}

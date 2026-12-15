@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "509439b0f724481ee0ffaf2c7c5ccbd27af77d3b999978ead2eecf9a01fe3c97",
-      "source": {
-        "revision": "3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
-        "path": "README.md",
-        "sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d",
-        "authors": [
-          "Kenneth W. Regan"
-        ],
-        "locator": "Open Problem Garden, node 474, Discussion, Dutch National Flag Problem",
-        "prior_credit": "Kenneth W. Regan describes the counting construction in his essay and cites it on Open Problem Garden."
-      },
       "reading": {
         "en": {
           "statement": "There is a constant $c$ such that for every $n\\ge 0$ one circuit of at most $cn$ gates sorts every length $n$ word over $0<1<2$. If the counts are $a,b,d$, the output is $0^a1^b2^d$.",
@@ -35,7 +23,43 @@
           "title": "荷兰国旗问题的线性规模电路",
           "value": "该结论给出原文用作比较的全序排序的线性规模界。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Counts of zero and empty outputs are permitted.",
+        "correspondence": {
+          "conclusion": "A single constant bounds the number of gates per input symbol.",
+          "correspondence": "A finite list of binary trit tables with wire numbers is an acyclic circuit in topological order. Every missing reference can be replaced by the same constant zero. This is equivalent for linear size to a complete bounded fan-in Boolean basis. Encode a trit by two bits and implement each fixed table by a constant number of gates. Conversely use trit gates on the Boolean subalphabet with constant cost per symbol for encoding and decoding. Inputs and outputs cost at most linear overhead. At zero length use empty lists.",
+          "definitions": "List replication gives each contiguous block its exact input multiplicity.",
+          "hypotheses": "Each circuit handles all words at its length.",
+          "reviewer": "site-review-zLJ0zu5WNlN5OIhZKwlwThvVjwuPmXcpxo6Wt4_m6lk",
+          "scope": "This is the comparison result about the total order only.",
+          "source_statement": "There is a constant $c$ such that for every $n\\ge 0$ one circuit of at most $cn$ gates sorts every length $n$ word over $0<1<2$. If the counts are $a,b,d$, the output is $0^a1^b2^d$."
+        },
+        "dependencies": "Natural numbers, lists over the three symbols, and evaluation of a finite sequence of gates.",
+        "domains": "All lengths, with arbitrary multiplicities of all three symbols.",
+        "evidence": {
+          "audit_sha256": "cb6e33787c839042c6007521162ca76307aeb8f425673d2ad6dcbf9a17d5be69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f48430f8b5e32b74a2be5cd0d988b60504a121bab340bed9ae0e8976c2fb7d49"
+        },
+        "nonvacuity": "The word 120 is sorted to 012.",
+        "preparer": "site-publication-3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
+        "reviewer": "site-review-zLJ0zu5WNlN5OIhZKwlwThvVjwuPmXcpxo6Wt4_m6lk",
+        "source_sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d",
+        "target_digest": "509439b0f724481ee0ffaf2c7c5ccbd27af77d3b999978ead2eecf9a01fe3c97"
+      },
+      "source": {
+        "authors": [
+          "Kenneth W. Regan"
+        ],
+        "locator": "Open Problem Garden, node 474, Discussion, Dutch National Flag Problem",
+        "path": "README.md",
+        "prior_credit": "Kenneth W. Regan describes the counting construction in his essay and cites it on Open Problem Garden.",
+        "revision": "3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
+        "sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d"
+      },
+      "state": "ready",
+      "target_digest": "509439b0f724481ee0ffaf2c7c5ccbd27af77d3b999978ead2eecf9a01fe3c97"
     }
   }
 }
