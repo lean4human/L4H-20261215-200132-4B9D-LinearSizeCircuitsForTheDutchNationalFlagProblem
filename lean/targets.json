@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-200132-4B9D-LinearSizeCircuitsForTheDutchNationalFlagProblem",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "509439b0f724481ee0ffaf2c7c5ccbd27af77d3b999978ead2eecf9a01fe3c97",
+      "source": {
+        "revision": "3c5b7b1a24d14c968372cb21dd9313031fd46a9d",
+        "path": "README.md",
+        "sha256": "c6b18674cf4490ea29585a58da1265a2649ef9c6079bf2d2b66ba159b1e7014d",
+        "authors": [
+          "Kenneth W. Regan"
+        ],
+        "locator": "Open Problem Garden, node 474, Discussion, Dutch National Flag Problem",
+        "prior_credit": "Kenneth W. Regan describes the counting construction in his essay and cites it on Open Problem Garden."
+      },
+      "reading": {
+        "en": {
+          "statement": "There is a constant $c$ such that for every $n\\ge 0$ one circuit of at most $cn$ gates sorts every length $n$ word over $0<1<2$. If the counts are $a,b,d$, the output is $0^a1^b2^d$.",
+          "title": "Linear size circuits for the Dutch national flag problem",
+          "value": "This gives a precise linear bound for the total order used as the comparison case in the source."
+        },
+        "zh": {
+          "statement": "存在常数 $c$，使任意 $n\\ge 0$ 都有一个至多含 $cn$ 个门的电路，能对所有长为 $n$ 的三元串按 $0<1<2$ 排序。若三种符号分别有 $a,b,d$ 个，输出为 $0^a1^b2^d$。",
+          "title": "荷兰国旗问题的线性规模电路",
+          "value": "该结论给出原文用作比较的全序排序的线性规模界。"
+        }
+      }
+    }
+  }
 }
